@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>交互仿真实验台 · 自旋电子学专题站</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">↑↓</span>
+        <span class="brand-text">
+          <span class="brand-title">自旋电子学专题站</span>
+          <span class="brand-sub">SPINTRONICS · PHYSICS &amp; DEVICES</span>
+        </span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="主导航">
+        <a class="nav-link" href="index.html">总览</a>
+        <a class="nav-link" href="physics.html">物理机理</a>
+        <a class="nav-link active" href="lab.html">仿真实验台</a>
+        <a class="nav-link" href="devices.html">器件与前沿</a>
+        <a class="nav-link" href="history.html">历程与自测</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="glossary-trigger" data-open-glossary>术语表</button>
+        <button type="button" class="theme-btn" id="theme-toggle">◑ 深色示波</button>
+        <button type="button" class="menu-btn" id="menu-toggle" aria-expanded="false">菜单</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-banner paper-grid-bg">
+    <div class="container page-banner-inner">
+      <div>
+        <div class="kicker">MODULE 02 · INTERACTIVE PHYSICS SIMULATOR</div>
+        <h1>自旋电子学交互仿真实验台</h1>
+        <p class="lead" style="max-width:690px;margin:0;">
+          三套基于真实物理模型实时计算的客户端仿真实验：调节外场、阻尼、极化率与重金属材料参数，直观观测电子自旋动力学与输运现象。
+        </p>
+      </div>
+      <div class="page-banner-meta">
+        <div>ENGINE: HTML5 CANVAS · RK4 SOLVER</div>
+        <div>快速定位：<a href="#exp-llg">实验01</a> · <a href="#exp-mtj">实验02</a> · <a href="#exp-she">实验03</a></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+
+      <!-- =================================================================
+           实验 01：LLG 方程单磁矩进动、阻尼与 STT 翻转求解器
+           ================================================================= -->
+      <article class="lab-panel" id="exp-llg" style="scroll-margin-top:80px;">
+        <div class="lab-header">
+          <div>
+            <div class="mono text-up" style="font-size:0.75rem;font-weight:700;">EXPERIMENT 01 · LLG + SLONCZEWSKI STT</div>
+            <h2 style="margin:0.15rem 0 0;font-size:1.35rem;">LLG 方程磁矩进动、吉尔伯特阻尼与 STT 翻转求解器</h2>
+          </div>
+          <div class="preset-row">
+            <button type="button" class="btn-preset" data-llg-preset="larmor">无阻尼拉莫尔进动</button>
+            <button type="button" class="btn-preset" data-llg-preset="damping">典型阻尼弛豫</button>
+            <button type="button" class="btn-preset" data-llg-preset="stt-switch">STT 电流诱导翻转</button>
+            <button type="button" class="btn-preset" data-llg-preset="reset">重置初态</button>
+            <button type="button" class="btn-preset" id="llg-pause-btn">暂停积分</button>
+          </div>
+        </div>
+
+        <div class="lab-body">
+          <div class="lab-stage">
+            <div class="canvas-wrap">
+              <canvas id="llg-canvas" width="760" height="360" aria-label="LLG方程布洛赫球三维轨迹与三分量示波器"></canvas>
+            </div>
+            <p class="muted" style="margin:0;font-size:0.84rem;">
+              <strong>实验观察提示：</strong>点击「STT 电流诱导翻转」，可见初始接近 +z 极点（&theta; = 14°）的磁矩在超临界自旋极化电流（a<sub>J</sub> &gt; &alpha;·H<sub>eff</sub>）作用下克服吉尔伯特阻尼，螺旋扩张穿过赤道面并翻转至 &minus;z 态，右侧示波器红线 m<sub>z</sub>(t) 从 +1 平滑跃迁至 &minus;1。
+            </p>
+          </div>
+
+          <div class="sim-controls">
+            <div class="control-group">
+              <div class="control-label">
+                <span>有效磁场 H<sub>eff</sub>（沿 z 轴）</span>
+                <span class="control-val" id="llg-h-val">1.50 T</span>
+              </div>
+              <input type="range" id="llg-h" min="-2.5" max="2.5" step="0.1" value="1.5">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>吉尔伯特阻尼系数 &alpha;</span>
+                <span class="control-val" id="llg-alpha-val">0.080</span>
+              </div>
+              <input type="range" id="llg-alpha" min="0" max="0.28" step="0.005" value="0.08">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>STT 驱动力矩强度 a<sub>J</sub></span>
+                <span class="control-val" id="llg-stt-val">0.00 (a_J)</span>
+              </div>
+              <input type="range" id="llg-stt" min="-0.35" max="0.45" step="0.01" value="0.00">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>初始极角 &theta;<sub>0</sub>（重置生效）</span>
+                <span class="control-val" id="llg-theta-val">135°</span>
+              </div>
+              <input type="range" id="llg-theta" min="8" max="172" step="2" value="135">
+            </div>
+
+            <div class="readout-grid" style="margin-top:auto;">
+              <div class="readout-box">
+                <div class="label">m_x 分量</div>
+                <div class="val text-up" id="llg-out-mx">0.000</div>
+              </div>
+              <div class="readout-box">
+                <div class="label">m_y 分量</div>
+                <div class="val text-teal" id="llg-out-my">0.000</div>
+              </div>
+              <div class="readout-box">
+                <div class="label">m_z 分量</div>
+                <div class="val text-down" id="llg-out-mz">0.000</div>
+              </div>
+              <div class="readout-box">
+                <div class="label">动力学状态</div>
+                <div class="val" id="llg-out-state" style="font-size:0.78rem;">演化中</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- =================================================================
+           实验 02：GMR / TMR 磁隧道结双通道输运模拟器
+           ================================================================= -->
+      <article class="lab-panel" id="exp-mtj" style="scroll-margin-top:80px;">
+        <div class="lab-header">
+          <div>
+            <div class="mono text-up" style="font-size:0.75rem;font-weight:700;">EXPERIMENT 02 · GMR / TMR SPIN TRANSPORT</div>
+            <h2 style="margin:0.15rem 0 0;font-size:1.35rem;">GMR 自旋阀与 TMR 磁隧道结输运及 R(&theta;) 特性仪</h2>
+          </div>
+          <div class="preset-row">
+            <button type="button" class="btn-preset" data-mtj-angle="0">平行态 P (0°)</button>
+            <button type="button" class="btn-preset" data-mtj-angle="90">正交态 (90°)</button>
+            <button type="button" class="btn-preset" data-mtj-angle="180">反平行态 AP (180°)</button>
+            <button type="button" class="btn-preset" id="mtj-sweep-btn">自动扫描夹角 &theta;</button>
+          </div>
+        </div>
+
+        <div class="lab-body">
+          <div class="lab-stage">
+            <div class="canvas-wrap">
+              <canvas id="mtj-canvas" width="760" height="340" aria-label="磁隧道结双通道自旋电子输运与磁电阻角度曲线"></canvas>
+            </div>
+            <p class="muted" style="margin:0;font-size:0.84rem;">
+              <strong>实验观察提示：</strong>蓝色粒子代表自旋向上电子（↑），朱红粒子代表自旋向下电子（↓）。切换 <strong>0°（P态）</strong>与 <strong>180°（AP态）</strong>可直观对比电子在自由层界面处的透射与散射概率差异；对比 <strong>TMR（MgO 势垒）</strong>与 <strong>GMR（Cu 金属层）</strong>可清晰观察隧穿机制在磁阻比上的显著优势。
+            </p>
+          </div>
+
+          <div class="sim-controls">
+            <div class="control-group">
+              <div class="control-label"><span>器件堆叠类型</span></div>
+              <select id="mtj-mode" style="padding:0.5rem 0.65rem;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--bg-subtle);color:var(--text-primary);font-size:0.86rem;">
+                <option value="tmr">TMR 磁隧道结 (CoFeB / MgO / CoFeB)</option>
+                <option value="gmr">GMR 金属自旋阀 (Co / Cu / Co)</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>自由层磁化夹角 &theta;</span>
+                <span class="control-val" id="mtj-angle-val">0°</span>
+              </div>
+              <input type="range" id="mtj-angle" min="0" max="360" step="1" value="0">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>有效自旋极化率 P</span>
+                <span class="control-val" id="mtj-pol-val">0.72</span>
+              </div>
+              <input type="range" id="mtj-pol" min="0.25" max="0.88" step="0.01" value="0.72">
+            </div>
+
+            <div class="readout-grid" style="margin-top:auto;">
+              <div class="readout-box">
+                <div class="label">最大磁阻比 MR</div>
+                <div class="val text-up" id="mtj-out-mr">0.0%</div>
+              </div>
+              <div class="readout-box">
+                <div class="label">当前结电阻 R(&theta;)</div>
+                <div class="val text-down" id="mtj-out-res">1.00 kΩ</div>
+              </div>
+              <div class="readout-box">
+                <div class="label">相对电导 G/G_P</div>
+                <div class="val text-teal" id="mtj-out-cond">100.0%</div>
+              </div>
+              <div class="readout-box">
+                <div class="label">逻辑编码状态</div>
+                <div class="val" id="mtj-out-cfg" style="font-size:0.78rem;">平行态 P</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- =================================================================
+           实验 03：自旋霍尔效应 (SHE) 与 SOT 三端器件演示
+           ================================================================= -->
+      <article class="lab-panel" id="exp-she" style="scroll-margin-top:80px;margin-bottom:0;">
+        <div class="lab-header">
+          <div>
+            <div class="mono text-up" style="font-size:0.75rem;font-weight:700;">EXPERIMENT 03 · SPIN HALL EFFECT &amp; 3-TERMINAL SOT</div>
+            <h2 style="margin:0.15rem 0 0;font-size:1.35rem;">自旋霍尔效应（SHE）纯自旋流注入与 SOT 翻转演示</h2>
+          </div>
+          <div class="preset-row">
+            <button type="button" class="btn-preset" data-she-jc="8.0">正向写电流 (+J_c)</button>
+            <button type="button" class="btn-preset" data-she-jc="0.0">撤去电流 (0)</button>
+            <button type="button" class="btn-preset" data-she-jc="-8.0">反向写电流 (-J_c)</button>
+          </div>
+        </div>
+
+        <div class="lab-body">
+          <div class="lab-stage">
+            <div class="canvas-wrap">
+              <canvas id="she-canvas" width="760" height="330" aria-label="重金属自旋霍尔效应电子横向自旋分离与三端SOT器件示意图"></canvas>
+            </div>
+            <p class="muted" style="margin:0;font-size:0.84rem;">
+              <strong>实验观察提示：</strong>注意观察写入电流仅流经底层重金属沟道（T<sub>1</sub>–T<sub>2</sub>），并不穿过上方超薄 MgO 隧穿势垒。切换重金属材料（如 <strong>Pt</strong> 的正自旋霍尔角与 <strong>&beta;-W</strong> 的巨负自旋霍尔角）或反向电流，可观察界面自旋积累符号与 CoFeB 自由层磁矩偏转方向的即时反转。
+            </p>
+          </div>
+
+          <div class="sim-controls">
+            <div class="control-group">
+              <div class="control-label"><span>重金属自旋霍尔沟道材料</span></div>
+              <select id="she-material" style="padding:0.5rem 0.65rem;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--bg-subtle);color:var(--text-primary);font-size:0.86rem;">
+                <option value="w">β-W (β相钨 · θ_SH = -0.35)</option>
+                <option value="pt">Pt (铂 · θ_SH = +0.12)</option>
+                <option value="ta">β-Ta (β相钽 · θ_SH = -0.15)</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>面内电荷流密度 J<sub>c</sub></span>
+                <span class="control-val" id="she-current-val">+6.0 ×10¹¹ A/m²</span>
+              </div>
+              <input type="range" id="she-current" min="-10" max="10" step="0.5" value="6">
+            </div>
+
+            <div class="readout-grid" style="margin-top:auto;">
+              <div class="readout-box">
+                <div class="label">自旋霍尔角 θ_SH</div>
+                <div class="val text-up" id="she-out-theta">-0.35</div>
+              </div>
+              <div class="readout-box">
+                <div class="label">纯自旋流密度 |J_s|</div>
+                <div class="val text-teal" id="she-out-js">2.10 ×10¹¹</div>
+              </div>
+              <div class="readout-box">
+                <div class="label">顶界面自旋积累</div>
+                <div class="val" id="she-out-pol" style="font-size:0.76rem;">-y 积累</div>
+              </div>
+              <div class="readout-box">
+                <div class="label">自由层 SOT 效应</div>
+                <div class="val text-down" id="she-out-mag" style="font-size:0.76rem;">转向 -y</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="font-family:var(--font-serif);color:var(--text-primary);">自旋电子学专题交互网站 · Spintronics Atlas</strong>
+        <p style="margin:0.35rem 0 0;font-size:0.83rem;">所有物理仿真均在本地浏览器实时数值求解，支持完全离线演示。</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">总览</a>
+        <a href="physics.html">物理机理</a>
+        <a href="lab.html">仿真实验台</a>
+        <a href="devices.html">器件与前沿</a>
+        <a href="history.html">历程与自测</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/sim-precession.js" defer></script>
+  <script src="js/sim-gmr-tmr.js" defer></script>
+  <script src="js/sim-she.js" defer></script>
+</body>
+</html>

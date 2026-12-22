@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>自旋电子学 · Spintronics 专题交互站</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <!-- 顶部导航栏 -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">↑↓</span>
+        <span class="brand-text">
+          <span class="brand-title">自旋电子学专题站</span>
+          <span class="brand-sub">SPINTRONICS · PHYSICS &amp; DEVICES</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="主导航">
+        <a class="nav-link active" href="index.html">总览</a>
+        <a class="nav-link" href="physics.html">物理机理</a>
+        <a class="nav-link" href="lab.html">仿真实验台</a>
+        <a class="nav-link" href="devices.html">器件与前沿</a>
+        <a class="nav-link" href="history.html">历程与自测</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="glossary-trigger" data-open-glossary>术语表</button>
+        <button type="button" class="theme-btn" id="theme-toggle">◑ 深色示波</button>
+        <button type="button" class="menu-btn" id="menu-toggle" aria-expanded="false">菜单</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 期刊头版式 Hero 导览区 -->
+    <section class="hero-section paper-grid-bg">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="kicker">CONDENSED MATTER &amp; NANOELECTRONICS</div>
+            <h1>超越电荷维度：<br>电子自旋的物理世界与器件革命</h1>
+            <p class="lead">
+              传统半导体集成电路仅利用电子的<strong>电荷（Charge）</strong>自由度处理信息；而<strong>自旋电子学（Spintronics）</strong>同时调控电子的内禀<strong>自旋角动量（Spin）</strong>及其伴随磁矩，为后摩尔时代开辟了非易失存储、超低功耗逻辑与类脑概率计算的全新范式。
+            </p>
+            <p>
+              本专题站围绕“基础物理机理 → 实时数值仿真 → 芯片器件架构 → 历史演进与前沿探索”四个维度构建，全站零外部网络依赖，可直接离线运行与课堂演示。
+            </p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="lab.html">进入交互物理实验台 →</a>
+              <a class="btn btn-secondary" href="physics.html">阅读核心物理方程</a>
+              <button type="button" class="btn btn-secondary" data-open-glossary>速查 12 项核心术语</button>
+            </div>
+          </div>
+
+          <!-- 右侧：实时交互物理主图 (FIG. 00) -->
+          <div class="figure-frame">
+            <div class="figure-header">
+              <span>FIG. 00 · 实时 LLG 方程布洛赫球进动演示</span>
+              <span id="hero-bloch-readout" class="text-up">m = (0.00, 0.00, 1.00)</span>
+            </div>
+            <div class="figure-body" style="padding:0.55rem;">
+              <canvas id="hero-bloch-canvas" width="460" height="330" aria-label="电子自旋在有效磁场中的拉莫尔进动与阻尼弛豫动画"></canvas>
+              <div class="preset-row" style="margin-top:0.65rem;justify-content:flex-end;">
+                <button type="button" class="btn-preset" id="hero-pulse-btn">施加脉冲激发</button>
+                <button type="button" class="btn-preset" id="hero-flip-btn">反转磁场 H_eff</button>
+                <button type="button" class="btn-preset" id="hero-pause-btn">暂停</button>
+              </div>
+            </div>
+            <div class="figure-caption">
+              <strong>图注：</strong>展示单位磁化矢量 <span class="math-vec">m</span>(<span class="math">t</span>) 在外加有效磁场 <span class="math-vec">H</span><sub>eff</sub> 下的拉莫尔进动与吉尔伯特阻尼螺旋弛豫轨迹。完整参数求解器见 <a href="lab.html">仿真实验台</a>。
+            </div>
+          </div>
+        </div>
+
+        <!-- 关键量化物理基准条 -->
+        <div class="hero-meta-strip">
+          <div class="stat-card">
+            <div class="stat-label">玻尔磁子 μ_B</div>
+            <div class="stat-value">9.274 × 10⁻²⁴ J/T</div>
+            <div class="stat-note">电子自旋磁矩基本量子单位</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">室温晶体 MgO-TMR</div>
+            <div class="stat-value">&gt; 600%</div>
+            <div class="stat-note">CoFeB/MgO/CoFeB 相干隧穿 (Ikeda, 2008)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">诺贝尔物理学奖</div>
+            <div class="stat-value">2007 · GMR</div>
+            <div class="stat-note">Albert Fert &amp; Peter Grünberg 发现巨磁阻</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">SOT / STT 翻转延迟</div>
+            <div class="stat-value">0.3 – 10 ns</div>
+            <div class="stat-note">高速非易失写入与近零静态漏电</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 四大核心专题导航板块 -->
+    <section class="section">
+      <div class="container">
+        <div class="kicker">ARCHITECTURE · 站内专题导航</div>
+        <h2>从量子自旋机制到芯片级应用</h2>
+        <p style="max-width:700px;margin-bottom:1.8rem;">
+          网站划分为四个相互关联的知识模块，既可按顺序系统学习，也可在答辩或复习时直接跳转至特定公式推导、实验仿真或存储器性能对标视图。
+        </p>
+
+        <div class="grid-2">
+          <article class="card card-interactive">
+            <div class="card-index">MODULE 01 / PHYSICS</div>
+            <h3>物理机理与核心方程</h3>
+            <p>
+              系统梳理电子自旋量子化、铁磁能带交换劈裂、莫特双通道模型、巨磁阻（GMR）与相干隧穿磁阻（TMR）、Landau–Lifshitz–Gilbert（LLG）磁化动力学方程以及自旋霍尔效应（SHE）与 DMI 手性相互作用。
+            </p>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.5rem;">
+              <span class="tag tag-up">Jullière 公式</span>
+              <span class="tag">LLG 方程</span>
+              <span class="tag tag-teal">Δ₁ 相干滤波</span>
+            </div>
+            <a class="card-footer-link" href="physics.html">进入物理机理章节 →</a>
+          </article>
+
+          <article class="card card-interactive">
+            <div class="card-index">MODULE 02 / INTERACTIVE LAB</div>
+            <h3>实时交互物理仿真实验台</h3>
+            <p>
+              内置三套基于物理模型实时计算的 Canvas 实验平台：① 四阶龙格-库塔（RK4）LLG 磁矩进动与 STT 抗阻尼翻转求解器；② GMR/TMR 磁性隧道结双通道输运与 R(θ) 曲线仪；③ 重金属自旋霍尔效应与三端 SOT 翻转演示。
+            </p>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.5rem;">
+              <span class="tag tag-up">RK4 数值求解</span>
+              <span class="tag tag-down">STT 翻转模拟</span>
+              <span class="tag tag-teal">SHE 偏转</span>
+            </div>
+            <a class="card-footer-link" href="lab.html">启动仿真实验台 →</a>
+          </article>
+
+          <article class="card card-interactive">
+            <div class="card-index">MODULE 03 / DEVICES &amp; FRONTIERS</div>
+            <h3>工程器件架构与研究前沿</h3>
+            <p>
+              剖析 1T-1MTJ STT-MRAM 与三端 SOT-MRAM 芯片单元结构，交互式对比 SRAM、DRAM、MRAM、RRAM 与 NAND Flash 的关键指标；并前瞻磁性斯格明子、反铁磁与交变磁体（Altermagnets）、二维范德华磁体及概率计算（p-bit）。
+            </p>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.5rem;">
+              <span class="tag tag-up">STT / SOT-MRAM</span>
+              <span class="tag">Skyrmions</span>
+              <span class="tag tag-teal">Altermagnets</span>
+            </div>
+            <a class="card-footer-link" href="devices.html">查看器件与前沿图谱 →</a>
+          </article>
+
+          <article class="card card-interactive">
+            <div class="card-index">MODULE 04 / HISTORY &amp; ASSESSMENT</div>
+            <h3>百年发展年表、文献与自测</h3>
+            <p>
+              回顾自 1922 年施特恩–格拉赫实验至当代先进制程嵌入式 MRAM 的百年里程碑（支持按领域筛选），附 9 篇自旋电子学奠基性与综述经典参考文献，以及 8 道带完整物理解析的交互式专题自测题。
+            </p>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.5rem;">
+              <span class="tag tag-down">1922–2026 年表</span>
+              <span class="tag">经典文献</span>
+              <span class="tag tag-up">在线自测评分</span>
+            </div>
+            <a class="card-footer-link" href="history.html">浏览历程并参与自测 →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 电荷电子学 vs 自旋电子学简明对照 -->
+    <section class="section section-bordered">
+      <div class="container">
+        <div class="kicker">PARADIGM COMPARISON · 范式对照</div>
+        <h2>为何需要引入自旋自由度？</h2>
+        <div class="grid-3" style="margin-top:1.4rem;">
+          <div class="card">
+            <div class="card-index">01 · NON-VOLATILITY</div>
+            <h3>天然非易失性</h3>
+            <p style="margin:0;font-size:0.92rem;">
+              传统 SRAM/DRAM 依赖电容充放电或晶体管锁存维持电荷态，断电即丢失且伴随严峻静态漏电；自旋器件利用铁磁层磁化取向编码 <span class="inline-code">0 / 1</span>，断电后数据可通过磁晶各向异性能垒保持十年以上。
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-index">02 · LOW DISSIPATION</div>
+            <h3>低功耗纯自旋流操控</h3>
+            <p style="margin:0;font-size:0.92rem;">
+              调控电子自旋取向无需大规模搬运净电荷，通过自旋霍尔效应产生的纯自旋流或磁性斯格明子拓扑驱动，可大幅削减互连焦耳热耗散，突破传统 CMOS 器件的“功耗墙”。
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-index">03 · UNIFIED COMPUTE</div>
+            <h3>高速耐久与存算融合</h3>
+            <p style="margin:0;font-size:0.92rem;">
+              不同于闪存与阻变存储器的离子迁移机制（擦写寿命受限），磁矩翻转属于电子自旋动力学过程，擦写寿命可达 <span class="mono">10¹⁵</span> 次以上、速度达纳秒级，兼具替代缓存与构建存算一体芯片的潜力。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="font-family:var(--font-serif);color:var(--text-primary);">自旋电子学专题交互网站 · Spintronics Atlas</strong>
+        <p style="margin:0.35rem 0 0;font-size:0.83rem;">
+          课程期末专题作品 · 纯原生 HTML5 / CSS3 / Canvas 离线架构，无需联网或外部框架即可运行。
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">总览</a>
+        <a href="physics.html">物理机理</a>
+        <a href="lab.html">仿真实验台</a>
+        <a href="devices.html">器件与前沿</a>
+        <a href="history.html">历程与自测</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/sim-precession.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>发展历程、文献与知识自测 · 自旋电子学专题站</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">↑↓</span>
+        <span class="brand-text">
+          <span class="brand-title">自旋电子学专题站</span>
+          <span class="brand-sub">SPINTRONICS · PHYSICS &amp; DEVICES</span>
+        </span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="主导航">
+        <a class="nav-link" href="index.html">总览</a>
+        <a class="nav-link" href="physics.html">物理机理</a>
+        <a class="nav-link" href="lab.html">仿真实验台</a>
+        <a class="nav-link" href="devices.html">器件与前沿</a>
+        <a class="nav-link active" href="history.html">历程与自测</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="glossary-trigger" data-open-glossary>术语表</button>
+        <button type="button" class="theme-btn" id="theme-toggle">◑ 深色示波</button>
+        <button type="button" class="menu-btn" id="menu-toggle" aria-expanded="false">菜单</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-banner paper-grid-bg">
+    <div class="container page-banner-inner">
+      <div>
+        <div class="kicker">MODULE 04 · CHRONOLOGY, REFERENCES &amp; QUIZ</div>
+        <h1>百年发展历程、参考文献与知识自测</h1>
+        <p class="lead" style="max-width:700px;margin:0;">
+          沿历史脉络梳理自旋电子学从量子力学基础发现到诺贝尔奖突破与先进芯片产业化的关键节点，并通过 8 道专业自测题检验核心概念掌握程度。
+        </p>
+      </div>
+      <div class="page-banner-meta">
+        <div>SPAN: 1922 – 2026 (12 MILESTONES)</div>
+        <div>快速定位：<a href="#sec-timeline">年表</a> · <a href="#sec-quiz">自测</a> · <a href="#sec-refs">参考文献</a></div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- 1. 学术发展时间轴 -->
+    <section class="section" id="sec-timeline">
+      <div class="container">
+        <div class="kicker">TIMELINE · 学科演进年表</div>
+        <h2>自旋电子学百年里程碑</h2>
+        <p style="max-width:700px;margin-bottom:1.25rem;">
+          可按研究维度筛选关键历史事件（红点标记对应 2007 年诺贝尔物理学奖核心突破节点）。
+        </p>
+
+        <div class="filter-bar" role="group" aria-label="时间轴分类筛选">
+          <button type="button" class="btn-preset active" data-tl-filter="all">全部里程碑 (12)</button>
+          <button type="button" class="btn-preset" data-tl-filter="theory">理论奠基</button>
+          <button type="button" class="btn-preset" data-tl-filter="mr">磁阻突破</button>
+          <button type="button" class="btn-preset" data-tl-filter="device">存储器件</button>
+          <button type="button" class="btn-preset" data-tl-filter="frontier">前沿探索</button>
+        </div>
+
+        <div class="timeline-list" id="timeline-list">
+          <!-- 由 js/main.js 动态渲染 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 交互式知识自测 -->
+    <section class="section section-bordered" id="sec-quiz">
+      <div class="container">
+        <div class="kicker">SELF-ASSESSMENT · 专题知识自测</div>
+        <h2>核心物理与器件概念检验（8 题）</h2>
+        <p style="max-width:720px;margin-bottom:1.5rem;">
+          完成作答后点击“提交并查看解析”，系统将即时判分并展开每道题对应的完整物理解析。
+        </p>
+
+        <div class="quiz-summary" id="quiz-summary" style="margin-bottom:1.2rem;"></div>
+        <div class="quiz-container" id="quiz-container">
+          <!-- 由 js/main.js 动态渲染 -->
+        </div>
+
+        <div class="btn-row quiz-actions" style="margin-top:1.5rem;">
+          <button type="button" class="btn btn-primary" id="quiz-submit">提交并查看解析</button>
+          <button type="button" class="btn btn-secondary" id="quiz-reset">清空重做</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 经典参考文献 -->
+    <section class="section section-bordered" id="sec-refs">
+      <div class="container">
+        <div class="kicker">BIBLIOGRAPHY · 经典学术文献</div>
+        <h2>奠基论文与权威综述目录</h2>
+        <p style="max-width:700px;margin-bottom:1.35rem;">
+          本专题站所涉物理模型、实验数据与器件指标均参考自以下凝聚态物理与微电子领域经典文献：
+        </p>
+        <ol class="ref-list" id="ref-list">
+          <!-- 由 js/main.js 动态渲染 -->
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="font-family:var(--font-serif);color:var(--text-primary);">自旋电子学专题交互网站 · Spintronics Atlas</strong>
+        <p style="margin:0.35rem 0 0;font-size:0.83rem;">课程期末专题作品 · 支持离线浏览、交互实验与打印归档。</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">总览</a>
+        <a href="physics.html">物理机理</a>
+        <a href="lab.html">仿真实验台</a>
+        <a href="devices.html">器件与前沿</a>
+        <a href="history.html">历程与自测</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>器件架构与研究前沿 · 自旋电子学专题站</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">↑↓</span>
+        <span class="brand-text">
+          <span class="brand-title">自旋电子学专题站</span>
+          <span class="brand-sub">SPINTRONICS · PHYSICS &amp; DEVICES</span>
+        </span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="主导航">
+        <a class="nav-link" href="index.html">总览</a>
+        <a class="nav-link" href="physics.html">物理机理</a>
+        <a class="nav-link" href="lab.html">仿真实验台</a>
+        <a class="nav-link active" href="devices.html">器件与前沿</a>
+        <a class="nav-link" href="history.html">历程与自测</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="glossary-trigger" data-open-glossary>术语表</button>
+        <button type="button" class="theme-btn" id="theme-toggle">◑ 深色示波</button>
+        <button type="button" class="menu-btn" id="menu-toggle" aria-expanded="false">菜单</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-banner paper-grid-bg">
+    <div class="container page-banner-inner">
+      <div>
+        <div class="kicker">MODULE 03 · ENGINEERING &amp; RESEARCH FRONTIERS</div>
+        <h1>工程器件架构与研究前沿</h1>
+        <p class="lead" style="max-width:700px;margin:0;">
+          从现代芯片中的嵌入式 STT-MRAM 与三端 SOT-MRAM 单元结构，到拓扑斯格明子、交变磁体、二维磁性材料与自旋概率计算等前沿探索。
+        </p>
+      </div>
+      <div class="page-banner-meta">
+        <div>BENCHMARK: 6 MEMORY TECHNOLOGIES</div>
+        <div>FRONTIERS: SKYRMION · ALTERMAGNET · 2D · P-BIT</div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- 1. STT-MRAM vs SOT-MRAM 芯片结构剖析 -->
+    <section class="section">
+      <div class="container">
+        <div class="kicker">ARCHITECTURE · 核心自旋存储单元对比</div>
+        <h2>两端式 STT-MRAM 与三端式 SOT-MRAM 结构剖析</h2>
+        <p style="max-width:760px;margin-bottom:1.6rem;">
+          自旋电子学在半导体集成电路中最具代表性的产业化成果是磁性随机存取存储器（MRAM）。相较于早期磁场写入型 Toggle-MRAM，基于电学力矩驱动的 STT-MRAM 已实现 22nm/28nm 及以下节点晶圆量产，而三端 SOT-MRAM 正面向超高速片上缓存（L1/L2 Cache）加速演进。
+        </p>
+
+        <div class="grid-2">
+          <!-- STT-MRAM SVG 剖面 -->
+          <figure class="figure-frame">
+            <div class="figure-header">
+              <span>FIG. 03 · 1T-1MTJ 两端式 STT-MRAM 单元</span>
+              <span class="tag tag-up">高密度 · 已量产</span>
+            </div>
+            <div class="figure-body">
+              <svg viewBox="0 0 460 230" width="100%" role="img" aria-label="1T-1MTJ STT-MRAM 两端存储单元剖面图">
+                <!-- 位线 BL -->
+                <rect x="40" y="18" width="380" height="22" rx="3" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
+                <text x="230" y="33" text-anchor="middle" font-size="11" font-family="Consolas,monospace" font-weight="700" fill="currentColor">Bit Line (BL · 位线，读写共用)</text>
+                <!-- 互连柱 -->
+                <line x1="230" y1="40" x2="230" y2="58" stroke="var(--text-primary)" stroke-width="2.5"/>
+                <!-- MTJ 堆叠 -->
+                <rect x="150" y="58" width="160" height="28" rx="2" fill="var(--spin-down-soft)" stroke="var(--spin-down)" stroke-width="1.6"/>
+                <text x="230" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="var(--spin-down)">自由层 Free Layer (CoFeB ⇅)</text>
+
+                <rect x="150" y="86" width="160" height="14" fill="var(--field-teal-soft)" stroke="var(--field-teal)" stroke-width="1.4"/>
+                <text x="230" y="96" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" fill="var(--field-teal)">MgO 势垒 (~1.1 nm)</text>
+
+                <rect x="150" y="100" width="160" height="28" rx="2" fill="var(--spin-up-soft)" stroke="var(--spin-up)" stroke-width="1.6"/>
+                <text x="230" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="var(--spin-up)">参考层 Reference Layer (↑)</text>
+
+                <!-- 读写电流共用路径标注 -->
+                <line x1="335" y1="56" x2="335" y2="128" stroke="var(--spin-down)" stroke-width="1.6" stroke-dasharray="4,3"/>
+                <text x="344" y="88" font-size="10.5" fill="var(--spin-down)">读/写电流</text>
+                <text x="344" y="103" font-size="10.5" fill="var(--spin-down)">均穿过 MgO</text>
+
+                <!-- 下接选通晶体管 -->
+                <line x1="230" y1="128" x2="230" y2="152" stroke="var(--text-primary)" stroke-width="2.5"/>
+                <rect x="165" y="152" width="130" height="32" rx="4" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.5"/>
+                <text x="230" y="172" text-anchor="middle" font-size="11" font-family="Consolas,monospace" fill="currentColor">选通 MOSFET (1T)</text>
+
+                <!-- 字线 WL & 源线 SL -->
+                <line x1="70" y1="168" x2="165" y2="168" stroke="var(--spin-up)" stroke-width="2"/>
+                <text x="58" y="172" text-anchor="end" font-size="11" font-family="Consolas,monospace" font-weight="700" fill="var(--spin-up)">WL</text>
+                <line x1="230" y1="184" x2="230" y2="208" stroke="var(--text-primary)" stroke-width="2"/>
+                <text x="230" y="222" text-anchor="middle" font-size="11" font-family="Consolas,monospace" fill="var(--text-muted)">Source Line (SL · 源线)</text>
+              </svg>
+            </div>
+            <figcaption class="figure-caption">
+              <strong>特点：</strong>结构极为紧凑（单管一结，约 15–40 F²），适合高密度嵌入式存储与末级缓存；局限在于高写入电流直接穿过超薄 MgO 势垒，存在势垒击穿与读干扰约束。
+            </figcaption>
+          </figure>
+
+          <!-- SOT-MRAM SVG 剖面 -->
+          <figure class="figure-frame">
+            <div class="figure-header">
+              <span>FIG. 04 · 2T-1MTJ 三端式 SOT-MRAM 单元</span>
+              <span class="tag tag-teal">亚纳秒 · 读写分离</span>
+            </div>
+            <div class="figure-body">
+              <svg viewBox="0 0 460 230" width="100%" role="img" aria-label="三端式 SOT-MRAM 读写分离存储单元剖面图">
+                <!-- 读位线 RBL -->
+                <rect x="125" y="18" width="210" height="22" rx="3" fill="var(--spin-up-soft)" stroke="var(--spin-up)"/>
+                <text x="230" y="33" text-anchor="middle" font-size="11" font-family="Consolas,monospace" font-weight="700" fill="var(--spin-up)">Read Bit Line (微弱读出端)</text>
+                <line x1="230" y1="40" x2="230" y2="56" stroke="var(--spin-up)" stroke-width="2"/>
+
+                <!-- MTJ 读柱 -->
+                <rect x="165" y="56" width="130" height="24" rx="2" fill="var(--spin-up-soft)" stroke="var(--spin-up)" stroke-width="1.5"/>
+                <text x="230" y="72" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--spin-up)">参考层 (↑)</text>
+
+                <rect x="165" y="80" width="130" height="12" fill="var(--field-teal-soft)" stroke="var(--field-teal)" stroke-width="1.4"/>
+                <text x="230" y="89" text-anchor="middle" font-size="9" font-family="Consolas,monospace" fill="var(--field-teal)">MgO 势垒</text>
+
+                <rect x="145" y="92" width="170" height="26" rx="2" fill="var(--spin-down-soft)" stroke="var(--spin-down)" stroke-width="1.6"/>
+                <text x="230" y="109" text-anchor="middle" font-size="11" font-weight="700" fill="var(--spin-down)">自由层 CoFeB (SOT 翻转)</text>
+
+                <!-- 底层重金属写入沟道 -->
+                <rect x="52" y="118" width="356" height="36" rx="3" fill="var(--bg-subtle)" stroke="var(--text-primary)" stroke-width="1.6"/>
+                <text x="230" y="140" text-anchor="middle" font-size="11" font-family="Consolas,monospace" font-weight="700" fill="currentColor">重金属沟道 Heavy Metal (Pt / β-W) ⟶ 写入电流 J_c</text>
+
+                <!-- 纯自旋流注入箭头 -->
+                <text x="330" y="108" font-size="10" font-family="Consolas,monospace" font-weight="700" fill="var(--field-teal)">↑ 纯自旋流 J_s</text>
+
+                <!-- 左右写入端 T1, T2 -->
+                <line x1="85" y1="154" x2="85" y2="188" stroke="var(--text-primary)" stroke-width="2"/>
+                <line x1="375" y1="154" x2="375" y2="188" stroke="var(--text-primary)" stroke-width="2"/>
+                <rect x="40" y="188" width="90" height="26" rx="3" fill="var(--bg-surface)" stroke="var(--border-strong)"/>
+                <text x="85" y="205" text-anchor="middle" font-size="10.5" font-family="Consolas,monospace" fill="currentColor">写选通 T_W1</text>
+                <rect x="330" y="188" width="90" height="26" rx="3" fill="var(--bg-surface)" stroke="var(--border-strong)"/>
+                <text x="375" y="205" text-anchor="middle" font-size="10.5" font-family="Consolas,monospace" fill="currentColor">写选通 T_W2</text>
+              </svg>
+            </div>
+            <figcaption class="figure-caption">
+              <strong>特点：</strong>写入电流仅流过底层重金属产生横向纯自旋流，不经过 MgO 势垒，消除击穿与读干扰，且无初始孕育延迟，可实现 <strong>&lt; 1 ns</strong> 亚纳秒写入与近乎无限擦写寿命。
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 主流与新型存储器多维交互对标 -->
+    <section class="section section-bordered">
+      <div class="container">
+        <div class="kicker">BENCHMARK · 存储器层级定位与指标对比</div>
+        <h2>主流存储技术多维性能对标</h2>
+        <p style="max-width:740px;margin-bottom:1.4rem;">
+          点击下方指标切换，直观观察 STT-MRAM（钴蓝）与 SOT-MRAM（青黛）在速度、耐久性、面密度及静态能效方面如何填补 SRAM/DRAM 与 NAND Flash 之间的“存储墙”鸿沟。
+        </p>
+
+        <div class="card" style="margin-bottom:1.6rem;">
+          <div class="bench-tabs" role="tablist" aria-label="存储器对比指标">
+            <button type="button" class="btn-preset active" data-bench-metric="write">写入速度对比</button>
+            <button type="button" class="btn-preset" data-bench-metric="endurance">擦写耐久性</button>
+            <button type="button" class="btn-preset" data-bench-metric="density">单元面密度 (F²)</button>
+            <button type="button" class="btn-preset" data-bench-metric="power">静态保持能效</button>
+          </div>
+          <div id="bench-note" class="muted" style="font-size:0.84rem;margin-bottom:1rem;"></div>
+          <div class="bench-bars" id="bench-bars"></div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>存储器类型</th>
+                <th>非易失性</th>
+                <th>典型写入延迟</th>
+                <th>擦写寿命</th>
+                <th>单元面积</th>
+                <th>静态功耗</th>
+                <th>典型系统定位</th>
+              </tr>
+            </thead>
+            <tbody id="memory-table-body">
+              <!-- 由 js/main.js 依据 data.js 动态填充 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 自旋电子学四大研究前沿 -->
+    <section class="section section-bordered">
+      <div class="container">
+        <div class="kicker">RESEARCH FRONTIERS · 当代前沿探索方向</div>
+        <h2>迈向太赫兹、拓扑与智能计算的新边界</h2>
+        <div class="grid-2" style="margin-top:1.5rem;">
+          <article class="card">
+            <div class="card-index">FRONTIER 01 · TOPOLOGICAL SPINTRONICS</div>
+            <h3>磁性斯格明子（Magnetic Skyrmions）</h3>
+            <p>
+              由海森堡交换与反对称 DMI 竞争稳定的纳米级涡旋自旋纹理，具有非平庸整数拓扑荷：
+            </p>
+            <div class="formula-box" style="margin:0.8rem 0;padding:0.75rem 1rem;">
+              <div class="formula-expr" style="font-size:0.96rem;">
+                <i>Q</i> =
+                <span class="frac"><span class="frac-num">1</span><span class="frac-den">4&pi;</span></span>
+                &int; <span class="math-vec">m</span> &middot; (&part;<sub><i>x</i></sub><span class="math-vec">m</span> &times; &part;<sub><i>y</i></sub><span class="math-vec">m</span>) <i>dx dy</i> = &plusmn;1
+              </div>
+              <div class="formula-num">TOPOLOGY</div>
+            </div>
+            <p style="margin:0;font-size:0.9rem;">
+              斯格明子直径可缩小至数纳米，能够绕开材料晶格缺陷并被比传统磁畴壁低 4–5 个数量级的微弱电流驱动，是超高密度<strong>赛道存储器（Racetrack Memory）</strong>与类脑突触器件的核心载体。
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-index">FRONTIER 02 · ULTRAFAST &amp; SYMMETRY</div>
+            <h3>反铁磁体与交变磁体（Altermagnets）</h3>
+            <p style="font-size:0.92rem;">
+              传统铁磁体受 GHz 共振频率与器件间杂散磁场串扰限制。<strong>反铁磁体（AFM）</strong>相邻原子磁矩反平行抵消，具备零宏观杂散场、抗强外场干扰以及 <strong>THz（太赫兹）</strong>级超快本征动力学频率。
+            </p>
+            <p style="margin:0;font-size:0.9rem;">
+              近年来确立的第三类共线磁相——<strong>交变磁体（如 RuO₂、MnTe、CrSb）</strong>同时兼具反铁磁的零净磁矩特性与铁磁体般显著的非相对论动量空间自旋能带劈裂，实现了大自旋流产生与易读出特性的统一，成为凝聚态物理最活跃的前沿方向之一。
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-index">FRONTIER 03 · ATOMIC-SCALE MAGNETISM</div>
+            <h3>二维范德华磁性材料（2D vdW Magnets）</h3>
+            <p style="font-size:0.92rem;">
+              以 CrI₃、Cr₂Ge₂Te₆ 以及室温铁磁体 <strong>Fe₃GeTe₂ / Fe₃GaTe₂</strong> 为代表的二维范德华磁性晶体，在单层原子极限下仍能依靠强磁晶各向异性突破 Mermin–Wagner 定理限制并保持长程磁有序。
+            </p>
+            <p style="margin:0;font-size:0.9rem;">
+              无悬挂键的范德华界面支持任意堆叠构建原子级锐利的自旋滤波隧道结（如石墨烯/CrI₃/石墨烯，低温磁阻突破 10,000%），并且极易通过<strong>静电压门控</strong>实现超低功耗电场调控磁性。
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-index">FRONTIER 04 · BEYOND VON NEUMANN</div>
+            <h3>自旋神经形态计算与概率比特（p-bit）</h3>
+            <p style="font-size:0.92rem;">
+              磁隧道结不仅可作数字存储，还可直接映射到人工智能硬件：利用<strong>自旋力矩纳米振荡器（STNO）</strong>的非线性动力学耦合可实现高能效语音识别与储备池计算；利用多磁畴壁位置可构建连续模拟突触权重。
+            </p>
+            <p style="margin:0;font-size:0.9rem;">
+              此外，主动降低自由层能垒构成的超顺磁 MTJ 在室温热扰动下以纳秒级速率随机翻转，构成硬件<strong>概率比特（p-bit）</strong>，为大规模组合优化（伊辛机）与生成式概率推理提供极低功耗的物理算力底座。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="font-family:var(--font-serif);color:var(--text-primary);">自旋电子学专题交互网站 · Spintronics Atlas</strong>
+        <p style="margin:0.35rem 0 0;font-size:0.83rem;">器件参数汇总自 IEEE IRDS 与 Nature Electronics 综述典型区间。</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">总览</a>
+        <a href="physics.html">物理机理</a>
+        <a href="lab.html">仿真实验台</a>
+        <a href="devices.html">器件与前沿</a>
+        <a href="history.html">历程与自测</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

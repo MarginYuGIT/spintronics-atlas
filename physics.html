@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>物理机理与核心方程 · 自旋电子学专题站</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">↑↓</span>
+        <span class="brand-text">
+          <span class="brand-title">自旋电子学专题站</span>
+          <span class="brand-sub">SPINTRONICS · PHYSICS &amp; DEVICES</span>
+        </span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="主导航">
+        <a class="nav-link" href="index.html">总览</a>
+        <a class="nav-link active" href="physics.html">物理机理</a>
+        <a class="nav-link" href="lab.html">仿真实验台</a>
+        <a class="nav-link" href="devices.html">器件与前沿</a>
+        <a class="nav-link" href="history.html">历程与自测</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="glossary-trigger" data-open-glossary>术语表</button>
+        <button type="button" class="theme-btn" id="theme-toggle">◑ 深色示波</button>
+        <button type="button" class="menu-btn" id="menu-toggle" aria-expanded="false">菜单</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-banner paper-grid-bg">
+    <div class="container page-banner-inner">
+      <div>
+        <div class="kicker">MODULE 01 · FUNDAMENTAL PHYSICS</div>
+        <h1>物理机理与核心方程</h1>
+        <p class="lead" style="max-width:680px;margin:0;">
+          从单电子自旋量子态出发，逐层建立自旋极化输运、磁电阻效应、磁化矢量动力学与自旋轨道耦合的定量物理图像。
+        </p>
+      </div>
+      <div class="page-banner-meta">
+        <div>SECTIONS: 04 · EQUATIONS: 07</div>
+        <div>配套交互验证：<a href="lab.html">前往仿真实验台 →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container doc-layout">
+      <!-- 左侧悬浮目录 -->
+      <aside class="toc-sidebar" aria-label="本页目录">
+        <div class="toc-title">章节目录 · OUTLINE</div>
+        <ul class="toc-list">
+          <li><a class="toc-link active" href="#sec-spin">1. 电子自旋与自旋极化</a></li>
+          <li><a class="toc-link" href="#sec-mr">2. 巨磁阻 (GMR) 与隧穿磁阻 (TMR)</a></li>
+          <li><a class="toc-link" href="#sec-llg">3. 磁化动力学与 LLG 方程</a></li>
+          <li><a class="toc-link" href="#sec-soc">4. 自旋轨道耦合、SHE 与 DMI</a></li>
+        </ul>
+      </aside>
+
+      <!-- 右侧正文内容 -->
+      <div class="doc-content">
+        <!-- Section 1 -->
+        <section id="sec-spin">
+          <div class="kicker">SECTION 1.1 · QUANTUM SPIN &amp; BAND SPLITTING</div>
+          <h2>1. 电子自旋、磁矩与铁磁自旋极化</h2>
+          <p>
+            电子是自旋量子数 <span class="math">s</span> = 1/2 的费米子。在任意选定的量子化轴（通常取为 <span class="math">z</span> 轴）上，电子自旋角动量的投影仅允许取两个分立本征值 <span class="math">S<sub>z</sub></span> = ±<span class="math">ħ</span>/2，分别对应<strong>自旋向上（↑）</strong>与<strong>自旋向下（↓）</strong>态。电子自旋伴随的内禀磁矩为：
+          </p>
+
+          <div class="formula-box">
+            <div class="formula-expr">
+              <span class="math-vec">μ</span><sub>s</sub> = &minus;<i>g</i><sub>s</sub> &mu;<sub>B</sub>
+              <span class="frac"><span class="frac-num"><span class="math-vec">S</span></span><span class="frac-den"><i>ħ</i></span></span>,
+              &nbsp;&nbsp; &mu;<sub>B</sub> =
+              <span class="frac"><span class="frac-num"><i>eħ</i></span><span class="frac-den">2<i>m</i><sub>e</sub></span></span>
+              &approx; 9.274 &times; 10<sup>&minus;24</sup> J&middot;T<sup>&minus;1</sup>
+            </div>
+            <div class="formula-num">EQ. (1.1)</div>
+          </div>
+
+          <p>
+            其中电子自旋朗德因子 <span class="math">g<sub>s</sub></span> ≈ 2.0023，负号表明电子自旋磁矩与自旋角动量方向相反。在普通非磁金属（如 Cu、Al）中，费米能级 <span class="math">E<sub>F</sub></span> 处的自旋向上与向下电子态密度完全对称；而在铁磁过渡金属（Fe、Co、Ni 及其合金 CoFeB）中，斯通纳（Stoner）交换相互作用导致 3<span class="math">d</span> 自旋子能带发生能量劈裂 <span class="math">&Delta;<sub>ex</sub></span>，使得费米面处的两类自旋态密度不再相等，从而定义<strong>自旋极化率</strong>：
+          </p>
+
+          <div class="formula-box">
+            <div class="formula-expr">
+              <i>P</i> =
+              <span class="frac">
+                <span class="frac-num"><i>N</i><sub>&uarr;</sub>(<i>E</i><sub>F</sub>) &minus; <i>N</i><sub>&darr;</sub>(<i>E</i><sub>F</sub>)</span>
+                <span class="frac-den"><i>N</i><sub>&uarr;</sub>(<i>E</i><sub>F</sub>) + <i>N</i><sub>&darr;</sub>(<i>E</i><sub>F</sub>)</span>
+              </span>
+              &nbsp;&isin;&nbsp; [&minus;1, +1]
+            </div>
+            <div class="formula-num">EQ. (1.2)</div>
+          </div>
+
+          <!-- 自定义矢量示意图 FIG. 01：非磁金属 vs 铁磁金属能带态密度 -->
+          <figure class="figure-frame" style="margin:1.5rem 0;">
+            <div class="figure-header">
+              <span>FIG. 01 · 非磁金属与铁磁体 3d 态密度对比示意图</span>
+              <span class="mono">DENSITY OF STATES D(E)</span>
+            </div>
+            <div class="figure-body">
+              <svg viewBox="0 0 720 230" width="100%" role="img" aria-label="非磁金属与铁磁金属自旋向上和自旋向下态密度对比图">
+                <!-- 左侧：非磁金属 -->
+                <text x="165" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">非磁金属 (Cu / Al) · P = 0</text>
+                <line x1="165" y1="42" x2="165" y2="200" stroke="var(--border-strong)" stroke-width="1.5"/>
+                <line x1="55" y1="200" x2="275" y2="200" stroke="var(--border-strong)" stroke-width="1.5"/>
+                <!-- 对称态密度曲线 -->
+                <path d="M165,196 C115,190 95,152 102,115 C108,82 136,64 165,58 L165,196 Z" fill="var(--spin-up-soft)" stroke="var(--spin-up)" stroke-width="2"/>
+                <path d="M165,196 C215,190 235,152 228,115 C222,82 194,64 165,58 L165,196 Z" fill="var(--spin-down-soft)" stroke="var(--spin-down)" stroke-width="2"/>
+                <!-- 费米能级 -->
+                <line x1="65" y1="110" x2="265" y2="110" stroke="var(--field-teal)" stroke-width="1.6" stroke-dasharray="5,4"/>
+                <text x="270" y="114" font-size="12" font-family="Georgia,serif" font-style="italic" fill="var(--field-teal)">E_F</text>
+                <text x="112" y="180" font-size="12" font-weight="700" fill="var(--spin-up)">N↑</text>
+                <text x="200" y="180" font-size="12" font-weight="700" fill="var(--spin-down)">N↓</text>
+                <text x="165" y="218" text-anchor="middle" font-size="11" fill="var(--text-muted)">N↑(E_F) = N↓(E_F)</text>
+
+                <!-- 分隔虚线 -->
+                <line x1="360" y1="20" x2="360" y2="215" stroke="var(--border-light)" stroke-dasharray="4,4"/>
+
+                <!-- 右侧：铁磁金属 -->
+                <text x="535" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">铁磁金属 (Fe / Co / CoFeB) · P ≠ 0</text>
+                <line x1="535" y1="42" x2="535" y2="200" stroke="var(--border-strong)" stroke-width="1.5"/>
+                <line x1="425" y1="200" x2="645" y2="200" stroke="var(--border-strong)" stroke-width="1.5"/>
+                <!-- 交换劈裂：多数自旋能带下移，少数自旋上移 -->
+                <path d="M535,198 C472,192 458,158 468,124 C476,96 508,82 535,76 L535,198 Z" fill="var(--spin-up-soft)" stroke="var(--spin-up)" stroke-width="2"/>
+                <path d="M535,172 C588,166 606,130 598,94 C590,64 562,50 535,44 L535,172 Z" fill="var(--spin-down-soft)" stroke="var(--spin-down)" stroke-width="2"/>
+                <!-- 费米能级 -->
+                <line x1="435" y1="110" x2="635" y2="110" stroke="var(--field-teal)" stroke-width="1.6" stroke-dasharray="5,4"/>
+                <text x="640" y="114" font-size="12" font-family="Georgia,serif" font-style="italic" fill="var(--field-teal)">E_F</text>
+                <!-- 交换劈裂标注 -->
+                <line x1="450" y1="76" x2="450" y2="46" stroke="var(--text-primary)" stroke-width="1.2"/>
+                <text x="415" y="65" font-size="11" font-family="Georgia,serif" font-style="italic" fill="var(--text-primary)">Δ_ex</text>
+                <text x="480" y="182" font-size="12" font-weight="700" fill="var(--spin-up)">多数自旋 ↑</text>
+                <text x="546" y="146" font-size="12" font-weight="700" fill="var(--spin-down)">少数自旋 ↓</text>
+                <text x="535" y="218" text-anchor="middle" font-size="11" fill="var(--text-muted)">交换劈裂导致费米面态密度失衡</text>
+              </svg>
+            </div>
+            <figcaption class="figure-caption">
+              <strong>FIG. 01：</strong>铁磁体中的交换相互作用使多数自旋与少数自旋 3d 能带发生相对位移 <span class="math">&Delta;<sub>ex</sub></span>，这是产生净自发磁化与自旋极化电流的电子结构根源。
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- Section 2 -->
+        <section id="sec-mr">
+          <div class="kicker">SECTION 1.2 · MAGNETORESISTANCE</div>
+          <h2>2. 巨磁阻效应（GMR）与隧穿磁阻效应（TMR）</h2>
+          <p>
+            当载流子在“铁磁层 FM<sub>1</sub> / 非磁间隔层 / 铁磁层 FM<sub>2</sub>”三明治结构中输运时，电阻取决于两层铁磁体磁化矢量的相对夹角 <span class="math">&theta;</span>。根据中间间隔层的导电属性不同，分为金属间隔层构成的 <strong>GMR 自旋阀</strong>与纳米绝缘势垒构成的 <strong>TMR 磁隧道结（MTJ）</strong>。
+          </p>
+
+          <h3>2.1 莫特双通道模型与 GMR</h3>
+          <p>
+            当膜厚小于电子自旋扩散长度 <span class="math">&lambda;<sub>s</sub></span> 时，自旋翻转散射可忽略，自旋向上与自旋向下电子作为两条独立并联通道导电。在<strong>平行态（P）</strong>下，与磁化方向一致的自旋通道在两层均遭遇弱散射（电阻 <span class="math">r<sub>low</sub></span>），形成低阻短路路径；而在<strong>反平行态（AP）</strong>下，两类自旋各自在一层弱散射、在另一层强散射（<span class="math">r<sub>low</sub> + r<sub>high</sub></span>），并联总电阻显著上升：
+          </p>
+
+          <div class="formula-box">
+            <div class="formula-expr">
+              GMR =
+              <span class="frac"><span class="frac-num"><i>R</i><sub>AP</sub> &minus; <i>R</i><sub>P</sub></span><span class="frac-den"><i>R</i><sub>P</sub></span></span>
+              =
+              <span class="frac"><span class="frac-num">(<i>r</i><sub>high</sub> &minus; <i>r</i><sub>low</sub>)<sup>2</sup></span><span class="frac-den">4 <i>r</i><sub>low</sub> <i>r</i><sub>high</sub></span></span>
+            </div>
+            <div class="formula-num">EQ. (2.1)</div>
+          </div>
+
+          <!-- FIG. 02：莫特双通道等效电路 SVG -->
+          <figure class="figure-frame" style="margin:1.5rem 0;">
+            <div class="figure-header">
+              <span>FIG. 02 · 莫特（Mott）双通道并联电阻等效电路</span>
+              <span class="mono">P STATE (LOW R) VS AP STATE (HIGH R)</span>
+            </div>
+            <div class="figure-body">
+              <svg viewBox="0 0 720 215" width="100%" role="img" aria-label="平行态低阻与反平行态高阻双通道等效电阻图">
+                <!-- 左侧：平行态 P -->
+                <text x="175" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="var(--spin-up)">平行态 P (FM₁ ↑ / FM₂ ↑) · 低阻态</text>
+                <!-- 导线 -->
+                <line x1="35" y1="105" x2="72" y2="105" stroke="currentColor" stroke-width="1.6"/>
+                <line x1="72" y1="65" x2="72" y2="145" stroke="currentColor" stroke-width="1.6"/>
+                <line x1="278" y1="65" x2="278" y2="145" stroke="currentColor" stroke-width="1.6"/>
+                <line x1="278" y1="105" x2="315" y2="105" stroke="currentColor" stroke-width="1.6"/>
+                <!-- 上支路 ↑：小电阻 + 小电阻 -->
+                <line x1="72" y1="65" x2="105" y2="65" stroke="var(--spin-up)" stroke-width="2.2"/>
+                <rect x="105" y="53" width="46" height="24" rx="3" fill="var(--spin-up-soft)" stroke="var(--spin-up)" stroke-width="1.6"/>
+                <text x="128" y="69" text-anchor="middle" font-size="11" fill="var(--spin-up)">r_low</text>
+                <line x1="151" y1="65" x2="199" y2="65" stroke="var(--spin-up)" stroke-width="2.2"/>
+                <rect x="199" y="53" width="46" height="24" rx="3" fill="var(--spin-up-soft)" stroke="var(--spin-up)" stroke-width="1.6"/>
+                <text x="222" y="69" text-anchor="middle" font-size="11" fill="var(--spin-up)">r_low</text>
+                <line x1="245" y1="65" x2="278" y2="65" stroke="var(--spin-up)" stroke-width="2.2"/>
+                <text x="175" y="45" text-anchor="middle" font-size="11" fill="var(--spin-up)">↑ 通道：2 r_low（主导短路）</text>
+
+                <!-- 下支路 ↓：大电阻 + 大电阻 -->
+                <line x1="72" y1="145" x2="100" y2="145" stroke="var(--spin-down)" stroke-width="1.6"/>
+                <rect x="100" y="131" width="56" height="28" rx="3" fill="var(--spin-down-soft)" stroke="var(--spin-down)" stroke-width="1.6"/>
+                <text x="128" y="149" text-anchor="middle" font-size="11" fill="var(--spin-down)">r_high</text>
+                <line x1="156" y1="145" x2="194" y2="145" stroke="var(--spin-down)" stroke-width="1.6"/>
+                <rect x="194" y="131" width="56" height="28" rx="3" fill="var(--spin-down-soft)" stroke="var(--spin-down)" stroke-width="1.6"/>
+                <text x="222" y="149" text-anchor="middle" font-size="11" fill="var(--spin-down)">r_high</text>
+                <line x1="250" y1="145" x2="278" y2="145" stroke="var(--spin-down)" stroke-width="1.6"/>
+                <text x="175" y="177" text-anchor="middle" font-size="11" fill="var(--spin-down)">↓ 通道：2 r_high</text>
+                <text x="175" y="200" text-anchor="middle" font-size="11" font-family="Consolas,monospace" fill="var(--text-muted)">R_P = (2 r_low r_high) / (r_low + r_high)</text>
+
+                <line x1="360" y1="18" x2="360" y2="202" stroke="var(--border-light)" stroke-dasharray="4,4"/>
+
+                <!-- 右侧：反平行态 AP -->
+                <text x="545" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="var(--spin-down)">反平行态 AP (FM₁ ↑ / FM₂ ↓) · 高阻态</text>
+                <line x1="405" y1="105" x2="442" y2="105" stroke="currentColor" stroke-width="1.6"/>
+                <line x1="442" y1="65" x2="442" y2="145" stroke="currentColor" stroke-width="1.6"/>
+                <line x1="648" y1="65" x2="648" y2="145" stroke="currentColor" stroke-width="1.6"/>
+                <line x1="648" y1="105" x2="685" y2="105" stroke="currentColor" stroke-width="1.6"/>
+
+                <!-- 上支路 ↑：小 + 大 -->
+                <line x1="442" y1="65" x2="475" y2="65" stroke="var(--spin-up)" stroke-width="1.6"/>
+                <rect x="475" y="53" width="46" height="24" rx="3" fill="var(--spin-up-soft)" stroke="var(--spin-up)" stroke-width="1.6"/>
+                <text x="498" y="69" text-anchor="middle" font-size="11" fill="var(--spin-up)">r_low</text>
+                <line x1="521" y1="65" x2="564" y2="65" stroke="var(--spin-up)" stroke-width="1.6"/>
+                <rect x="564" y="51" width="56" height="28" rx="3" fill="var(--spin-down-soft)" stroke="var(--spin-down)" stroke-width="1.6"/>
+                <text x="592" y="69" text-anchor="middle" font-size="11" fill="var(--spin-down)">r_high</text>
+                <line x1="620" y1="65" x2="648" y2="65" stroke="var(--spin-up)" stroke-width="1.6"/>
+                <text x="545" y="45" text-anchor="middle" font-size="11" fill="var(--text-secondary)">↑ 通道：r_low + r_high</text>
+
+                <!-- 下支路 ↓：大 + 小 -->
+                <line x1="442" y1="145" x2="470" y2="145" stroke="var(--spin-down)" stroke-width="1.6"/>
+                <rect x="470" y="131" width="56" height="28" rx="3" fill="var(--spin-down-soft)" stroke="var(--spin-down)" stroke-width="1.6"/>
+                <text x="498" y="149" text-anchor="middle" font-size="11" fill="var(--spin-down)">r_high</text>
+                <line x1="526" y1="145" x2="569" y2="145" stroke="var(--spin-down)" stroke-width="1.6"/>
+                <rect x="569" y="133" width="46" height="24" rx="3" fill="var(--spin-up-soft)" stroke="var(--spin-up)" stroke-width="1.6"/>
+                <text x="592" y="149" text-anchor="middle" font-size="11" fill="var(--spin-up)">r_low</text>
+                <line x1="615" y1="145" x2="648" y2="145" stroke="var(--spin-down)" stroke-width="1.6"/>
+                <text x="545" y="177" text-anchor="middle" font-size="11" fill="var(--text-secondary)">↓ 通道：r_high + r_low</text>
+                <text x="545" y="200" text-anchor="middle" font-size="11" font-family="Consolas,monospace" fill="var(--text-muted)">R_AP = (r_low + r_high) / 2  &gt;  R_P</text>
+              </svg>
+            </div>
+            <figcaption class="figure-caption">
+              <strong>FIG. 02：</strong>依据算术–调和平均不等式，只要 <span class="math">r<sub>high</sub> &ne; r<sub>low</sub></span>，总有 <span class="math">R<sub>AP</sub> &gt; R<sub>P</sub></span>。可在 <a href="lab.html#exp-mtj">实验 02</a> 中实时调节极化率与磁化夹角观察输运变化。
+            </figcaption>
+          </figure>
+
+          <h3>2.2 Jullière 模型与晶体 MgO 相干隧穿（TMR）</h3>
+          <p>
+            若将非磁金属层替换为 1–2 nm 厚的超薄绝缘势垒，电子通过量子隧穿跨越势垒。假设隧穿过程自旋守恒，电导正比于两侧同自旋态密度之积，Jullière 于 1975 年给出经典 TMR 表达式及任意相对夹角 <span class="math">&theta;</span> 的电导关系：
+          </p>
+
+          <div class="formula-box">
+            <div class="formula-expr">
+              TMR =
+              <span class="frac"><span class="frac-num"><i>R</i><sub>AP</sub> &minus; <i>R</i><sub>P</sub></span><span class="frac-den"><i>R</i><sub>P</sub></span></span>
+              =
+              <span class="frac"><span class="frac-num">2 <i>P</i><sub>1</sub> <i>P</i><sub>2</sub></span><span class="frac-den">1 &minus; <i>P</i><sub>1</sub> <i>P</i><sub>2</sub></span></span>,
+              &nbsp;&nbsp; <i>G</i>(&theta;) = <i>G</i><sub>P</sub> cos<sup>2</sup>(&theta;/2) + <i>G</i><sub>AP</sub> sin<sup>2</sup>(&theta;/2)
+            </div>
+            <div class="formula-num">EQ. (2.2)</div>
+          </div>
+
+          <div class="callout">
+            <div class="callout-title">物理深入：为何晶体 MgO(001) 势垒能够突破 Jullière 上限？</div>
+            在早期非晶 AlO<sub>x</sub> 势垒中，晶格动量不守恒，所有对称性布洛赫波混合隧穿，室温 TMR 仅限 ~70%。而在外延晶体 <strong>CoFeB / MgO(001) / CoFeB</strong> 结中，具有 <strong>&Delta;<sub>1</sub> 对称性</strong>（类 <span class="math">s</span>–<span class="math">p<sub>z</sub></span>–<span class="math">d<sub>z²</sub></span> 轨道）的多数自旋波函数在 MgO 势垒内的衰减长度远大于 &Delta;<sub>2</sub>、&Delta;<sub>5</sub> 少数自旋波，使势垒本身充当高效“自旋对称性滤波器”，室温 TMR 由此跃升至 <strong>200%–604%</strong>。
+          </div>
+        </section>
+
+        <!-- Section 3 -->
+        <section id="sec-llg">
+          <div class="kicker">SECTION 1.3 · MAGNETIZATION DYNAMICS</div>
+          <h2>3. 磁化动力学：LLG 方程与自旋转移力矩（STT）</h2>
+          <p>
+            描述纳米铁磁单元中宏观单位磁化矢量 <span class="math-vec">m</span> = <span class="math-vec">M</span>/<span class="math">M<sub>s</sub></span> 随时间演化的基本运动方程为 <strong>Landau–Lifshitz–Gilbert（LLG）方程</strong>。计入 Slonczewski 自旋转移力矩后，方程写作：
+          </p>
+
+          <div class="formula-box">
+            <div class="formula-expr">
+              <span class="frac"><span class="frac-num"><i>d</i><span class="math-vec">m</span></span><span class="frac-den"><i>dt</i></span></span>
+              = &minus;&gamma;(<span class="math-vec">m</span> &times; <span class="math-vec">H</span><sub>eff</sub>)
+              + &alpha;(<span class="math-vec">m</span> &times; <span class="frac"><span class="frac-num"><i>d</i><span class="math-vec">m</span></span><span class="frac-den"><i>dt</i></span></span>)
+              + <i>a<sub>J</sub></i> <span class="math-vec">m</span> &times; (<span class="math-vec">m</span> &times; <span class="math-vec">p</span>)
+              + <i>b<sub>J</sub></i> (<span class="math-vec">m</span> &times; <span class="math-vec">p</span>)
+            </div>
+            <div class="formula-num">EQ. (3.1)</div>
+          </div>
+
+          <div class="table-wrap" style="margin:1.3rem 0;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>方程分项</th>
+                  <th>物理名称</th>
+                  <th>对磁矩 <span class="math-vec">m</span> 的作用效果</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">&minus;&gamma; (m &times; H<sub>eff</sub>)</td>
+                  <td>拉莫尔进动项</td>
+                  <td>驱动 <span class="math-vec">m</span> 绕总有效场 <span class="math-vec">H</span><sub>eff</sub>（含外场、各向异性场、退磁场、交换场）做等能量锥面进动，频率通常在 GHz 量级。</td>
+                </tr>
+                <tr>
+                  <td class="mono">+&alpha; (m &times; dm/dt)</td>
+                  <td>吉尔伯特阻尼项</td>
+                  <td>表征能量向晶格声子与自旋波耗散的速率；将 <span class="math-vec">m</span> 沿螺旋线拉向有效场能量极小值方向，典型材料 CoFeB 的 <span class="math">&alpha;</span> &approx; 0.005–0.01。</td>
+                </tr>
+                <tr>
+                  <td class="mono">+a<sub>J</sub> m &times; (m &times; p)</td>
+                  <td>类阻尼 STT 力矩（DLT）</td>
+                  <td>正比于注入电流密度 <span class="math">J</span> 与极化率；当方向与吉尔伯特阻尼相反且超过临界电流 <span class="math">J<sub>c</sub></span> 时，克服阻尼实现无磁场磁化翻转。</td>
+                </tr>
+                <tr>
+                  <td class="mono">+b<sub>J</sub> (m &times; p)</td>
+                  <td>类场 STT 力矩（FLT）</td>
+                  <td>等效于沿参考极化方向 <span class="math-vec">p</span> 施加的附加有效磁场，调制进动频率与翻转轨迹。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            对于垂直磁各向异性（PMA）磁隧道结，STT 翻转的临界电流密度正比于阻尼系数 <span class="math">&alpha;</span>、饱和磁化强度 <span class="math">M<sub>s</sub></span> 及有效垂直各向异性场 <span class="math">H<sub>k,eff</sub></span>：<span class="inline-code">J_c ∝ (2e/ħ) · (α M_s t_F / η) · H_{k,eff}</span>。因此在工程设计中，需要在<strong>低写入电流</strong>（小 <span class="math">&alpha;</span>）与<strong>高数据热稳定性</strong>（高能垒 <span class="math">&Delta; = E<sub>b</sub>/k<sub>B</sub>T &gt; 60</span>）之间精细权衡。
+          </p>
+        </section>
+
+        <!-- Section 4 -->
+        <section id="sec-soc">
+          <div class="kicker">SECTION 1.4 · SPIN-ORBITRONICS &amp; CHIRALITY</div>
+          <h2>4. 自旋轨道耦合、自旋霍尔效应与 DMI</h2>
+          <p>
+            在重金属（如 Pt、&beta;-W、&beta;-Ta）、拓扑绝缘体及空间反演对称破缺的异质结界面中，强烈的相对论<strong>自旋轨道耦合（SOC）</strong>使电子的自旋状态与其轨道动量紧密锁定，衍生出无需铁磁极化层即可产生纯自旋流的机制——<strong>自旋霍尔效应（SHE）</strong>：
+          </p>
+
+          <div class="formula-box">
+            <div class="formula-expr">
+              <span class="math-vec">J</span><sub>s</sub> = &theta;<sub>SH</sub>
+              <span class="frac"><span class="frac-num"><i>ħ</i></span><span class="frac-den">2<i>e</i></span></span>
+              (<span class="math-vec">J</span><sub>c</sub> &times; <span class="math-vec">&sigma;</span>)
+            </div>
+            <div class="formula-num">EQ. (4.1)</div>
+          </div>
+
+          <p>
+            当沿面内 <span class="math">x</span> 方向通入电荷流 <span class="math-vec">J</span><sub>c</sub> 时，自旋极化沿 <span class="math">+y</span> 与 <span class="math">&minus;y</span> 的电子因内禀贝里曲率或外禀斜散射（Skew Scattering）/ 侧跳（Side Jump）分别向薄膜上下表面偏转，形成垂直于膜面的纯自旋流 <span class="math-vec">J</span><sub>s</sub>。该自旋流注入紧邻的铁磁层即可产生高效的<strong>自旋轨道力矩（SOT）</strong>；其逆过程称为<strong>逆自旋霍尔效应（ISHE）</strong>，广泛用于电学探测纯自旋流。
+          </p>
+
+          <h3>4.1 Dzyaloshinskii–Moriya 相互作用（DMI）与拓扑手性</h3>
+          <p>
+            在重金属 / 铁磁体界面处，由于结构反演对称性破缺与强 SOC，相邻自旋 <span class="math-vec">S</span><sub>i</sub> 与 <span class="math-vec">S</span><sub>j</sub> 之间除存在偏好共线排列的对称海森堡交换外，还存在反对称交换作用——<strong>DMI</strong>：
+          </p>
+
+          <div class="formula-box">
+            <div class="formula-expr">
+              <i>H</i><sub>DMI</sub> = &minus;&Sigma;<sub>&langle;<i>i,j</i>&rangle;</sub>
+              <span class="math-vec">D</span><sub><i>ij</i></sub> &middot; (<span class="math-vec">S</span><sub><i>i</i></sub> &times; <span class="math-vec">S</span><sub><i>j</i></sub>)
+            </div>
+            <div class="formula-num">EQ. (4.2)</div>
+          </div>
+
+          <p>
+            DMI 偏好相邻自旋呈固定手性的正交倾角，当其强度与海森堡交换及垂直磁各向异性达到平衡时，能够稳定手性奈尔（Néel）型磁畴壁以及受拓扑保护的纳米级涡旋结构——<strong>磁性斯格明子（Skyrmion）</strong>。
+          </p>
+
+          <div class="btn-row">
+            <a class="btn btn-primary" href="lab.html">在仿真实验台中动态验证上述方程 →</a>
+            <a class="btn btn-secondary" href="devices.html">查看 STT/SOT 器件与前沿应用</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="font-family:var(--font-serif);color:var(--text-primary);">自旋电子学专题交互网站 · Spintronics Atlas</strong>
+        <p style="margin:0.35rem 0 0;font-size:0.83rem;">课程期末专题作品 · 离线学术参考与交互可视化平台。</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">总览</a>
+        <a href="physics.html">物理机理</a>
+        <a href="lab.html">仿真实验台</a>
+        <a href="devices.html">器件与前沿</a>
+        <a href="history.html">历程与自测</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
